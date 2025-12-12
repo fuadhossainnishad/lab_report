@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Matrimonial Biodata Form</title>
+  <style>
+    :root {
+      --accent: #2563eb;
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #eef2ff 60%);
+      color: #0f172a;
+      padding: 32px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(2, 6, 23, 0.08);
+      padding: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 20px
+    }
+
+    p.lead {
+      margin: 0 0 20px;
+      color: var(--muted)
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 13px
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea,
+    input[type="date"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #e6e9ef;
+      border-radius: 8px;
+      font-size: 14px
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical
+    }
+
+    .full {
+      grid-column: 1 / -1
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 8px
+    }
+
+    button {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid #e6e9ef
+    }
+
+    .error {
+      border-color: #ef4444
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px
+    }
+
+    .field-row {
+      display: flex;
+      gap: 12px
+    }
+
+    .small {
+      width: 50%
+    }
+
+    /* photo preview */
+    .photo-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .photo-preview {
+      width: 96px;
+      height: 96px;
+      border-radius: 8px;
+      background: #eef2ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--muted);
+      overflow: hidden
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    /* responsive */
+    @media (max-width:860px) {
+      form {
+        grid-template-columns: 1fr
+      }
+
+      .small {
+        width: 100%
+      }
+    }
+
+    /* validation messages */
+    .msg {
+      font-size: 13px;
+      color: #ef4444;
+      margin-top: 6px
+    }
+
+    /* success */
+    .success-box {
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      padding: 12px;
+      border-radius: 8px;
+      color: #064e3b;
+      margin-top: 12px
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Matrimonial Biodata Form</h1>
+    <p class="lead">Fill in your details. Client-side validation included (email, phone, DOB → age, photo
+      preview, file type/size).</p>
+    <!-- Added action & method -->
+    <form id="biodata" action="submit_biodata.php" method="POST" enctype="multipart/form-data" novalidate>
+
+      <div>
+        <label for="fullName">Full name *</label>
+        <input id="fullName" name="fullName" type="text" required minlength="3" placeholder="e.g., 
+Rahim Uddin" />
+        <div class="msg" data-for="fullName"></div>
+      </div>
+      <!-- Gender -->
+      <div>
+        <label for="gender">Gender *</label>
+        <select id="gender" name="gender" required>
+          <option value="">Select gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+        <div class="msg" data-for="gender"></div>
+      </div>
+      <!-- DOB and Age -->
+      <div>
+        <label for="dob">Date of birth *</label>
+        <input id="dob" name="dob" type="date" required />
+        <div class="hint">Age will be calculated automatically.</div>
+        <div class="msg" data-for="dob"></div>
+      </div>
+      <div>
+        <label for="age">Age *</label>
+        <input id="age" name="age" type="number" required min="18" max="100" placeholder="Auto or enter" />
+        <div class="msg" data-for="age"></div>
+      </div>
+      <!-- Religion, Caste, Height, Weight -->
+      <div>
+        <label for="religion">Religion</label>
+        <select id="religion" name="religion">
+          <option value="">Select</option>
+          <option>Islam</option>
+          <option>Hindu</option>
+          <option>Christian</option>
+          <option>Buddhist</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="caste">Caste / Community</label>
+        <input id="caste" name="caste" type="text" placeholder="Optional" />
+      </div>
+      <div>
+        <label for="height">Height (cm)</label>
+        <input id="height" name="height" type="number" min="50" max="250" placeholder="e.g., 170" />
+      </div>
+      <div>
+        <label for="weight">Weight (kg)</label>
+        <input id="weight" name="weight" type="number" min="20" max="300" placeholder="e.g., 65" />
+      </div>
+      <!-- Education, Occupation, Income -->
+      <div>
+        <label for="education">Highest education *</label>
+        <select id="education" name="education" required>
+          <option value="">Select</option>
+          <option>High School</option>
+          <option>Diploma</option>
+          <option>Bachelor's</option>
+          <option>Master's</option>
+          <option>PhD</option>
+          <option>Other</option>
+        </select>
+        <div class="msg" data-for="education"></div>
+      </div>
+      <div>
+        <label for="occupation">Occupation *</label>
+        <input id="occupation" name="occupation" type="text" required placeholder="e.g., Software 
+Engineer" />
+        <div class="msg" data-for="occupation"></div>
+      </div>
+      <div>
+        <label for="income">Monthly income (optional)</label>
+        <input id="income" name="income" type="text" placeholder="e.g., 50,000 BDT" />
+      </div>
+      <!-- Email, Phone -->
+      <div class="full">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.com" />
+        <div class="msg" data-for="email"></div>
+      </div>
+      <div>
+        <label for="phone">Contact number *</label>
+        <input id="phone" name="phone" type="tel" required placeholder="e.g., +8801XXXXXXXXX"
+          pattern="^\+?[0-9\s\-]{8,20}$" />
+        <div class="hint">Include country code if outside Bangladesh, e.g., +8801XXXXXXXXX</div>
+        <div class="msg" data-for="phone"></div>
+      </div>
+      <!-- Address, Family, About -->
+      <div>
+        <label for="address">Present address</label>
+        <input id="address" name="address" type="text" placeholder="City, District, Country" />
+      </div>
+      <div class="full">
+        <label for="family">Family details (short)</label>
+        <textarea id="family" name="family" placeholder="e.g., father’s occupation, siblings"></textarea>
+      </div>
+      <div class="full">
+        <label for="about">About / Expectations</label>
+        <textarea id="about" name="about" placeholder="Write short bio and partner 
+expectations"></textarea>
+      </div>
+      <!-- Photo -->
+      <div>
+        <label for="photo">Upload Photo (jpg, png) *</label>
+        <div class="photo-wrap">
+          <input id="photo" name="photo" type="file" accept="image/png, image/jpeg" required />
+          <div class="photo-preview" id="photoPreview">No photo</div>
+        </div>
+        <div class="hint">Max 2MB. Square/portrait preferred.</div>
+        <div class="msg" data-for="photo"></div>
+      </div>
+      <!-- Agree -->
+      <div>
+        <label for="agree">I confirm the information is true *</label>
+        <div class="field-row" style="align-items:center">
+          <input id="agree" name="agree" type="checkbox" required />
+          <div style="margin-left:8px;color:var(--muted);font-size:13px">I agree</div>
+        </div>
+        <div class="msg" data-for="agree"></div>
+      </div>
+      <div class="full buttons">
+        <button class="btn-primary" type="submit">Submit</button>
+        <button class="btn-ghost" type="reset">Reset</button>
+        <div id="status" style="margin-left:auto"></div>
+      </div>
+    </form>
+    <div id="result" class="full" style="display:none">
+      <div class="success-box" role="status"></div>
+    </div>
+  </div>
+
+  <!-- JS for validation, age calc, photo preview -->
+  <script>
+    const form = document.getElementById('biodata');
+    const photoInput = document.getElementById('photo');
+    const photoPreview = document.getElementById('photoPreview');
+
+    // Age auto-calc
+    document.getElementById('dob').addEventListener('change', e => {
+      const dob = new Date(e.target.value);
+      if (isNaN(dob)) return;
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      if (today.getMonth() < dob.getMonth() || (today.getMonth() === dob.getMonth() && today.getDate() < dob.getDate())) age--;
+      document.getElementById('age').value = age;
+    });
+
+    // Photo preview
+    photoInput.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) { photoPreview.innerHTML = 'No photo'; return; }
+      if (!['image/jpeg', 'image/png'].includes(file.type)) { alert('Only JPG/PNG allowed'); e.target.value = ''; photoPreview.innerHTML = 'No photo'; return; }
+      if (file.size > 2 * 1024 * 1024) { alert('Max 2MB'); e.target.value = ''; photoPreview.innerHTML = 'No photo'; return; }
+      const reader = new FileReader();
+      reader.onload = function (ev) { photoPreview.innerHTML = `<img src="${ev.target.result}" />`; }
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+
+</html>
